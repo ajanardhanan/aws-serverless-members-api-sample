@@ -44,6 +44,15 @@ export class InMemoryMembersStore implements MembersStore {
   cacheDelete(redisKey: string): void {
     this.redis.delete(redisKey);
   }
+  /** Simulates AWS Aurora Fast Clone (point-in-time copy-on-write snapshot at sandbox creation). */
+  cloneSnapshot(sourceDbKey: string, targetDbKey: string): void {
+    const src = this.db.get(sourceDbKey);
+    const cloned = new Map<string, MemberRecord>();
+    if (src) {
+      for (const [k, v] of src.entries()) cloned.set(k, { ...v });
+    }
+    this.db.set(targetDbKey, cloned);
+  }
 }
 
 export interface MembersServiceConfig {
