@@ -1,0 +1,91 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: 'AWS::Serverless-2016-10-31'
+Description: >
+  Library Members API — Sync REST service backed by Aurora PostgreSQL (schema migrations)
+  and Redis cache, instrumented with Pismo DryDock request-level sandbox routing.
+
+Parameters:
+  Stage:
+    Type: String
+    Default: staging
+  SandboxId:
+    Type: String
+    Default: ''
+    Description: Empty for stable baseline; set to e.g. pr-42 for ephemeral overlay deployments.
+  AuroraEndpoint:
+    Type: String
+    Default: 'library-aurora-pg.cluster-example.us-east-1.rds.amazonaws.com'
+  RedisEndpoint:
+    Type: String
+    Default: 'members-cache.example.use1.cache.amazonaws.com:6379'
+
+Conditions:
+  IsEphemeral: !Not [!Equals [!Ref SandboxId, '']]
+
+Globals:
+  Api:
+    OpenApiVersion: 3.0.1
+  Function:
+    Runtime: nodejs24.x
+    MemorySize: 512
+    Timeout: 10
+    Tracing: Active
+    Environment:
+      Variables:
+        STAGE: !Ref Stage
+        SANDBOX_ID: !Ref SandboxId
+        AURORA_ENDPOINT: !Ref AuroraEndpoint
+        REDIS_ENDPOINT: !Ref RedisEndpoint
+    Tags:
+      service: members-api
+      drydock-sandbox: !If [IsEphemeral, !Ref SandboxId, baseline]
+
+Resources:
+  MembersApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      Name: !If [IsEphemeral, !Sub 'members-api-${SandboxId}', !Sub 'members-api-${Stage}']
+      StageName: !If [IsEphemeral, !Ref SandboxId, !Ref Stage]
+      TracingEnabled: true
+
+  MembersHandlerFunction:
+    Type: AWS::Serverless::Function
+    Metadata:
+      BuildMethod: esbuild
+      BuildProperties:
+        Format: cjs
+        Minify: true
+        Target: 'es2022'
+        EntryPoints:
+          - index.ts
+    Properties:
+      FunctionName: !If [IsEphemeral, !Sub 'members-api-${SandboxId}', !Sub '${Stage}-members-api']
+      CodeUri: src/
+      Handler: index.handler
+      Events:
+        GetMember:
+          Type: Api
+          Properties:
+            RestApiId: !Ref MembersApi
+            Path: /members/{memberId}
+            Method: get
+        CreateMember:
+          Type: Api
+          Properties:
+            RestApiId: !Ref MembersApi
+            Path: /members
+            Method: post
+        ApplyPenalty:
+          Type: Api
+          Properties:
+            RestApiId: !Ref MembersApi
+            Path: /members/{memberId}/penalties
+            Method: post
+
+Outputs:
+  MembersApiUrl:
+    Description: Base URL for Members API
+    Value: !If
+      - IsEphemeral
+      - !Sub 'https://${MembersApi}.execute-api.${AWS::Region}.amazonaws.com/${SandboxId}/'
+      - !Sub 'https://${MembersApi}.execute-api.${AWS::Region}.amazonaws.com/${Stage}/'

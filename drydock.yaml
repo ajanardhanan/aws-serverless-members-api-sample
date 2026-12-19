@@ -1,0 +1,16 @@
+name: members-api
+domain: accounts
+kind: http-api
+runtime: dual
+port: 4103
+dependsOn: []
+dataStores:
+  - engine: aurora-postgres
+    name: members_db
+    clusterId: library-aurora-pg
+    migrationPath: migrations/
+  - engine: redis
+    name: members-cache
+guardrails:
+  defaultInstanceClass: db.serverless
+  maxTtlMinutes: 240
