@@ -3,7 +3,7 @@ import {
   resolveRedisKey,
   resolveRelationalTarget,
   runWithSandboxContext,
-} from '../../../drydock-platform/packages/routing-sdk/src/index.ts';
+} from './lib/drydock-routing/index.ts';
 
 export interface MemberRecord {
   memberId: string;
