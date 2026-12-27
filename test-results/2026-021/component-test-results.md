@@ -7,13 +7,13 @@
 | **Source Modified** | `src/index.ts` |
 | **Component Test File** | `tests/component/2026-021.component.test.ts` |
 | **DryDock Sandbox** | `2026-021` (https://drydock-deploy-platform-421581751516.us-central1.run.app) |
-| **Executed At** | 2026-12-27T01:23:42.764Z |
-| **Result** | **0 Passed / 1 Failed** (229ms) |
+| **Executed At** | 2026-12-27T01:24:39.799Z |
+| **Result** | **0 Passed / 1 Failed** (254ms) |
 
 ## Executed Test Cases
 | Suite | Test Case | Status | Duration |
 |---|---|---|---|
-| Component Test (node --test) | aws-serverless-members-api-sample: tests/service.test.ts + tests/component/2026-021.component.test.ts | **FAIL** | 229ms |
+| Component Test (node --test) | aws-serverless-members-api-sample: tests/service.test.ts + tests/component/2026-021.component.test.ts | **FAIL** | 254ms |
 
 ## Raw `node --test` Runner Output
 ```text
@@ -21,7 +21,7 @@ node:internal/modules/run_main:107
     triggerUncaughtException(
     ^
 
-file:///tmp/sdd-repo-aws-serverless-members-api-sample-1798334625624-025f/src/index.ts:321
+file:///tmp/sdd-repo-aws-serverless-members-api-sample-1798334682774-55ad/src/index.ts:321
 // =============================================================================
 export interface 2026021PolicyInput {
        ^^^^^^^^^
@@ -42,12 +42,12 @@ SyntaxError [ERR_INVALID_TYPESCRIPT_SYNTAX]: Expected '{', got 'interface'
 }
 
 Node.js v24.24.0
-✖ /tmp/sdd-repo-aws-serverless-members-api-sample-1798334625624-025f/tests/component/2026-021.component.test.ts (159.862912ms)
+✖ /tmp/sdd-repo-aws-serverless-members-api-sample-1798334682774-55ad/tests/component/2026-021.component.test.ts (145.477096ms)
 node:internal/modules/run_main:107
     triggerUncaughtException(
     ^
 
-file:///tmp/sdd-repo-aws-serverless-members-api-sample-1798334625624-025f/src/index.ts:321
+file:///tmp/sdd-repo-aws-serverless-members-api-sample-1798334682774-55ad/src/index.ts:321
 // =============================================================================
 export interface 2026021PolicyInput {
        ^^^^^^^^^
@@ -68,7 +68,7 @@ SyntaxError [ERR_INVALID_TYPESCRIPT_SYNTAX]: Expected '{', got 'interface'
 }
 
 Node.js v24.24.0
-✖ /tmp/sdd-repo-aws-serverless-members-api-sample-1798334625624-025f/tests/service.test.ts (156.420107ms)
+✖ /tmp/sdd-repo-aws-serverless-members-api-sample-1798334682774-55ad/tests/service.test.ts (183.165468ms)
 ℹ tests 2
 ℹ suites 0
 ℹ pass 0
@@ -76,15 +76,15 @@ Node.js v24.24.0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 174.882283
+ℹ duration_ms 200.387655
 
 ✖ failing tests:
 
 test at tests/component/2026-021.component.test.ts:1:1
-✖ /tmp/sdd-repo-aws-serverless-members-api-sample-1798334625624-025f/tests/component/2026-021.component.test.ts (159.862912ms)
+✖ /tmp/sdd-repo-aws-serverless-members-api-sample-1798334682774-55ad/tests/component/2026-021.component.test.ts (145.477096ms)
   'test failed'
 
 test at tests/service.test.ts:1:1
-✖ /tmp/sdd-repo-aws-serverless-members-api-sample-1798334625624-025f/tests/service.test.ts (156.420107ms)
+✖ /tmp/sdd-repo-aws-serverless-members-api-sample-1798334682774-55ad/tests/service.test.ts (183.165468ms)
   'test failed'
 ```
